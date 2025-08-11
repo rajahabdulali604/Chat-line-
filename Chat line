@@ -1,0 +1,169 @@
+import React, { useState } from 'react';
+‎import { StyleSheet, Text, View, TextInput, FlatList, TouchableOpacity, KeyboardAvoidingView, Platform, Image } from 'react-native';
+‎
+‎export default function App() {
+‎  const [messages, setMessages] = useState([]);
+‎  const [input, setInput] = useState('');
+‎
+‎  const sendMessage = () => {
+‎    if (input.trim() === '') return;
+‎    setMessages(prev => [...prev, { id: Date.now().toString(), text: input }]);
+‎    setInput('');
+‎  };
+‎
+‎  return (
+‎    <KeyboardAvoidingView 
+‎      style={styles.container} 
+‎      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+‎      keyboardVerticalOffset={90}
+‎    >
+‎      <View style={styles.header}>
+‎        <Image source={require('./assets/logo.png')} style={styles.logo} />
+‎        <Text style={styles.headerText}>Chat Line</Text>
+‎      </View>
+‎
+‎      <FlatList
+‎        style={styles.chatArea}
+‎        data={messages}
+‎        keyExtractor={item => item.id}
+‎        renderItem={({ item }) => (
+‎          <View style={styles.messageBubble}>
+‎            <Text style={styles.messageText}>{item.text}</Text>
+‎          </View>
+‎        )}
+‎      />
+‎
+‎      <View style={styles.inputArea}>
+‎        <TextInput
+‎          placeholder="Type your message..."
+‎          placeholderTextColor="#bbb"
+‎          style={styles.input}
+‎          value={input}
+‎          onChangeText={setInput}
+‎          onSubmitEditing={sendMessage}
+‎          returnKeyType="send"
+‎        />
+‎        <TouchableOpacity style={styles.sendButton} onPress={sendMessage}>
+‎          <Text style={{ color: '#fff', fontWeight: 'bold' }}>Send</Text>
+‎        </TouchableOpacity>
+‎      </View>
+‎    </KeyboardAvoidingView>
+‎  );
+‎}
+‎
+‎const styles = StyleSheet.create({
+‎  container: {
+‎    flex: 1,
+‎    backgroundColor: '#121212', // dark background
+‎    paddingTop: 50,
+‎  },
+‎  header: {
+‎    flexDirection: 'row',
+‎    alignItems: 'center',
+‎    paddingHorizontal: 20,
+‎    marginBottom: 10,
+‎  },
+‎  logo: {
+‎    width: 32,
+‎    height: 32,
+‎    marginRight: 10,
+‎  },
+‎  headerText: {
+‎    fontSize: 24,
+‎    color: '#FF1493', // pink color
+‎    fontWeight: 'bold',
+‎  },
+‎  chatArea: {
+‎    flex: 1,
+‎    paddingHorizontal: 20,
+‎  },
+‎  messageBubble: {
+‎    backgroundColor: '#FF1493',
+‎    borderRadius: 15,
+‎    padding: 10,
+‎    marginVertical: 5,
+‎    alignSelf: 'flex-start',
+‎    maxWidth: '80%',
+‎  },
+‎  messageText: {
+‎    color: '#fff',
+‎  },
+‎  inputArea: {
+‎    flexDirection: 'row',
+‎    padding: 10,
+‎    borderTopWidth: 1,
+‎    borderTopColor: '#333',
+‎    backgroundColor: '#1E1E1E',
+‎  },
+‎  input: {
+‎    flex: 1,
+‎    backgroundColor: '#333',
+‎    borderRadius: 20,
+‎    paddingHorizontal: 15,
+‎    color: '#fff',
+‎    marginRight: 10,
+‎  },
+‎  sendButton: {
+‎    backgroundColor: '#FF1493',
+‎    borderRadius: 20,
+‎    paddingVertical: 10,
+‎    paddingHorizontal: 20,
+‎    justifyContent: 'center',
+‎  },
+‎});
+‎{
+‎  "expo": {
+‎    "name": "Chat Line",
+‎    "slug": "chat-line",
+‎    "version": "1.0.0",
+‎    "orientation": "portrait",
+‎    "icon": "./assets/logo.png",
+‎    "userInterfaceStyle": "dark",
+‎    "splash": {
+‎      "backgroundColor": "#121212"
+‎    },
+‎    "assetBundlePatterns": ["**/*"],
+‎    "ios": {
+‎      "supportsTablet": true
+‎    },
+‎    "android": {
+‎      "adaptiveIcon": {
+‎        "foregroundImage": "./assets/logo.png",
+‎        "backgroundColor": "#121212"
+‎      }
+‎    },
+‎    "web": {
+‎      "favicon": "./assets/logo.png"
+‎    }
+‎  }
+‎}
+‎‎{
+‎  "name": "chat-line",
+‎  "version": "1.0.0",
+‎  "main": "node_modules/expo/AppEntry.js",
+‎  "scripts": {
+‎    "start": "expo start",
+‎    "android": "expo run:android",
+‎    "ios": "expo run:ios",
+‎    "web": "expo start --web"
+‎  },
+‎  "dependencies": {
+‎    "expo": "~49.0.6",
+‎    "react": "18.2.0",
+‎    "react-native": "0.72.3"
+‎  },
+‎  "devDependencies": {
+‎    "@babel/core": "^7.20.0"
+‎  },
+‎  "private": true
+‎}
+module.exports = function(api) {
+‎  api.cache(true);
+‎  return {
+‎    presets: ['babel-preset-expo'],
+‎  };
+‎};‎
+‎npm install
+‎expo login
+‎expo build:android -t apk
+‎
